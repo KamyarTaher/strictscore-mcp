@@ -1,0 +1,4 @@
+interface:
+  display_name: "StrictScore"
+  short_description: "Compare crypto fundamentals and dated evidence"
+  default_prompt: "Use $strictscore to compare Bitcoin and Ethereum with dated sources and risks."

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.strictscore/strictscore",
+  "title": "StrictScore",
+  "description": "STRICT crypto research on 970 assets. Bearer API key. Pro US$39/mo or Enterprise US$99/mo.",
+  "version": "1.3.0",
+  "websiteUrl": "https://strictscore.com/developers",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://strictscore.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Pro assistant key or Enterprise API key from https://strictscore.com/api-keys.",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Your StrictScore API key.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://strictscore.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/KamyarTaher/strictscore-mcp",
+    "source": "github"
+  }
+}
