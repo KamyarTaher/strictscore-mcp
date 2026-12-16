@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "strictscore",
   "display_name": "StrictScore",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Inspect dated crypto fundamentals, pillar sources, risk, scenarios, market health and post-quantum adoption.",
   "author": {
     "name": "Clashware Sàrl",

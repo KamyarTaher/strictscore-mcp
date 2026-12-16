@@ -12,6 +12,8 @@ Ask how Bitcoin earned its STRICT score, which sources changed a project's risk 
 | Pro | 30 requests per minute, 300 per day | Unavailable |
 | Enterprise | 120 requests per minute, 10,000 per day | 1,000 requests per minute |
 
+Without a key, `check` lists the eligible plans and the assistant setup URL. With a key, it verifies the plan and quotas returned by `get_access_info`. Research credits are separate from the request limits.
+
 [Compare plans](https://strictscore.com/pricing) and create an [assistant key](https://strictscore.com/api-keys?tab=mcp). Account limits apply across keys. Protocol messages count toward the budget. Research credits are separate. The service cannot place trades, connect to a wallet or change an account.
 
 ## Connect
@@ -49,7 +51,7 @@ Merge the following with your project's `.mcp.json`. Claude Code expands the env
 Download [strictscore.mcpb](https://strictscore.com/strictscore.mcpb) and open it in a compatible desktop client. The key is a sensitive setting. For a client that starts a subprocess, use Node.js 20 or newer. The local adapter has no runtime dependencies. It relays JSON-RPC to the hosted service over HTTPS.
 
 ```sh
-git clone --depth 1 --branch v1.3.0 https://github.com/KamyarTaher/strictscore-mcp.git
+git clone --depth 1 --branch v1.3.1 https://github.com/KamyarTaher/strictscore-mcp.git
 cd strictscore-mcp
 node skills/strictscore/scripts/strictscore.mjs check
 ```
@@ -92,6 +94,6 @@ node skills/strictscore/scripts/strictscore.mjs call get_quantum_readiness '{"sl
 
 Find the [official registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.strictscore%2Fstrictscore/versions/latest), inspect the [Glama connector](https://glama.ai/mcp/connectors/com.strictscore/strictscore) or open [MCP Inspector](https://glama.ai/mcp/inspector) for public discovery. Keep private keys in your trusted client.
 
-Run `node --test test/*.test.mjs` offline. To reproduce the release archives, run `python3 scripts/bundle.py /path/to/new/output`. The [skill index](https://strictscore.com/.well-known/agent-skills/index.json) gives the archive digest. See the [release](https://github.com/KamyarTaher/strictscore-mcp/releases/tag/v1.3.0) for checksums.
+Run `node --test test/*.test.mjs` offline. To reproduce the release archives, run `python3 scripts/bundle.py /path/to/new/output`. The [skill index](https://strictscore.com/.well-known/agent-skills/index.json) gives the archive digest. See the [release](https://github.com/KamyarTaher/strictscore-mcp/releases/tag/v1.3.1) for checksums.
 
 The client and documentation are [MIT licensed](LICENSE). The hosted service, its data and brand assets remain subject to [StrictScore terms](https://strictscore.com/terms). Research only. Nothing here guarantees a return.

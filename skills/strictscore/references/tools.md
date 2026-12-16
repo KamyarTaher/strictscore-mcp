@@ -1,4 +1,4 @@
-# Tool reference · StrictScore 1.3.0
+# Tool reference · StrictScore 1.3.1
 
 All 16 tools read data. Supply JSON arguments to the named tool or to `node scripts/strictscore.mjs call NAME 'JSON'` from the skill directory. Use `list` for exact online schemas. Tool calls need a Pro assistant key or an Enterprise key.
 

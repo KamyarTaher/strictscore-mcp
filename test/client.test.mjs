@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 import { connection, run } from '../skills/strictscore/scripts/strictscore.mjs';
 
-function fixture() {
+function fixture(access = {plan:'pro',rest:false,limits:{minute:30,day:300}}) {
   const calls = [], lines = [];
   const send = async (url, init) => {
     const { method, params, id } = JSON.parse(init.body);
@@ -12,7 +12,7 @@ function fixture() {
     const results = {
       'initialize': {protocolVersion:'2025-06-18', serverInfo: {name:'strictscore'}},
       'tools/list': {tools:[{name:'get_access_info'}]},
-      'tools/call': {structuredContent: {plan:'pro'}},
+      'tools/call': {structuredContent: access},
       'resources/read': {contents: [{text:'guide'}]},
       'prompts/get': {messages: []},
     };
@@ -37,6 +37,9 @@ test('a keyless diagnostic only checks discovery', async () => {
   const {io,lines,calls}=fixture();
   assert.equal(await run(['check'],io),0);
   assert.equal(lines[0].access,'discovery only');
+  assert.deepEqual(lines[0].requirements, {
+    mcpTools:['pro','enterprise'], rest:['enterprise'], setup:'https://strictscore.com/api-keys?tab=mcp',
+  });
   assert.equal(calls.length,3);
   assert.equal(await run(['call','get_access_info'],io),2);
   assert.equal(calls.length,3);
@@ -49,6 +52,19 @@ test('a configured diagnostic tests an authenticated tool and prints no key', as
   assert.ok(!JSON.stringify(lines).includes('fixture-only'));
   assert.equal(calls.at(-1).params.name,'get_access_info');
   assert.equal(calls.at(-1).headers.Authorization,'Bearer fixture-only');
+});
+
+test('a diagnostic uses the limits returned for the account and refuses unverified access', async () => {
+  const enterprise={plan:'enterprise',rest:true,limits:{minute:120,day:10000}};
+  const {io,lines}=fixture(enterprise);
+  assert.equal(await run(['check'],{...io,key:'fixture-only'}),0);
+  assert.deepEqual(lines[0].access,enterprise);
+  assert.equal(lines[0].requirements,undefined);
+  for(const data of [null,{plan:'pro'}, {...enterprise,plan:'lite'},{...enterprise,plan:'pro'}, {...enterprise,limits:{minute:1,day:0}}]){
+    const trial=fixture(data);
+    assert.equal(await run(['check'],{...trial.io,key:'fixture-only'}),1);
+    assert.match(trial.lines[0].error,/verify/);
+  }
 });
 
 test('bad input and failed network calls are reported without repeating user input', async () => {

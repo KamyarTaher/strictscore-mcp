@@ -1,6 +1,6 @@
 {
   "name": "strictscore-mcp",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Read-only crypto fundamentals, dated evidence, scenarios and post-quantum coverage from StrictScore.",
   "license": "MIT",
   "author": "Clashware Sàrl",

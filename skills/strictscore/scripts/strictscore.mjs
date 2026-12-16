@@ -7,9 +7,10 @@ import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
 
 const endpoint = 'https://strictscore.com/api/mcp';
-const version = '1.3.0';
+const version = '1.3.1';
 const protocol = '2025-11-25';
 const limit = 64 * 1024;
+const setup = 'https://strictscore.com/api-keys?tab=mcp';
 const help = `StrictScore MCP ${version}
   node strictscore.mjs                         Run a local stdio adapter
   node strictscore.mjs list                    List live tool names and schemas
@@ -18,7 +19,8 @@ const help = `StrictScore MCP ${version}
   node strictscore.mjs prompt research_brief '{"asset":"BTC"}'
   node strictscore.mjs check                   Verify discovery and, with a key, the connection
 
-Set STRICTSCORE_API_KEY in the client environment for research tools. Get a key at https://strictscore.com/api-keys.
+Discovery is public. Research calls require a Pro or Enterprise key. The REST API requires Enterprise.
+Set STRICTSCORE_API_KEY in the client environment. Create an assistant key at ${setup}.
 Calls are read-only. Keep the key out of arguments, chat, logs and reports.`;
 
 function failure(id, message, code = -32603) {
@@ -26,7 +28,7 @@ function failure(id, message, code = -32603) {
 }
 function httpError(response) {
   switch (response.status) {
-    case 401: return 'Supply a valid STRICTSCORE_API_KEY through your client environment. See https://strictscore.com/api-keys.';
+    case 401: return `Set STRICTSCORE_API_KEY to a valid Pro or Enterprise key in the client environment. See ${setup}.`;
     case 403: return 'MCP tool access needs an active Pro or Enterprise account. Check https://strictscore.com/pricing.';
     case 429: {
       const seconds = Number(response.headers.get('retry-after'));
@@ -88,7 +90,7 @@ export async function run(argv, { input = process.stdin, output = process.stdout
   let args;
   try { args = JSON.parse(json ?? '{}'); } catch { emit({ error: 'Arguments must be a JSON object.' }); return 2; }
   if (!args || Array.isArray(args) || typeof args !== 'object') { emit({ error: 'Arguments must be a JSON object.' }); return 2; }
-  if (action === 'call' && !key) { emit({ error: 'Set STRICTSCORE_API_KEY in the environment. See https://strictscore.com/api-keys.' }); return 2; }
+  if (action === 'call' && !key) { emit({ error: `Set STRICTSCORE_API_KEY in the environment. Create a Pro or Enterprise assistant key at ${setup}.` }); return 2; }
   let id = 0;
   const request = (method, params = {}) => relay({ jsonrpc: '2.0', id: ++id, method, params });
   const init = await request('initialize', { protocolVersion: protocol, clientInfo: { name: 'strictscore-cli', version }, capabilities: {} });
@@ -99,7 +101,18 @@ export async function run(argv, { input = process.stdin, output = process.stdout
     if (listing.error) { emit(listing.error); return 1; }
     const status = key ? await request('tools/call', { name: 'get_access_info', arguments: {} }) : null;
     if (status?.error || status?.result?.isError) { emit(status.error || status.result.content); return 1; }
-    emit({ server: init.result.serverInfo, tools: listing.result.tools.length, access: status?.result?.structuredContent ?? 'discovery only' });
+    const access = status?.result?.structuredContent;
+    if (key && (!['pro', 'enterprise'].includes(access?.plan) || access.rest !== (access.plan === 'enterprise') ||
+        !Number.isInteger(access.limits?.minute) || access.limits.minute < 1 ||
+        !Number.isInteger(access.limits?.day) || access.limits.day < 1)) {
+      emit({ error: 'StrictScore could not verify the plan and limits for this key.' });
+      return 1;
+    }
+    emit({
+      server: init.result.serverInfo, tools: listing.result.tools.length,
+      access: key ? access : 'discovery only',
+      ...(!key && { requirements: { mcpTools: ['pro', 'enterprise'], rest: ['enterprise'], setup } }),
+    });
     return 0;
   }
   const params = action === 'list' ? {} : action === 'resource' ? { uri: name } : { name, arguments: args };
