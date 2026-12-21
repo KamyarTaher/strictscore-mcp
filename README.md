@@ -1,8 +1,12 @@
 # StrictScore MCP and Agent Skill
 
+[![Bitcoin STRICT Score](https://strictscore.com/embed/badge/bitcoin.svg)](https://strictscore.com/crypto/bitcoin)
+[![Ethereum STRICT Score](https://strictscore.com/embed/badge/ethereum.svg)](https://strictscore.com/crypto/ethereum)
+[![Solana STRICT Score](https://strictscore.com/embed/badge/solana.svg)](https://strictscore.com/crypto/solana)
+
 Ask how Bitcoin earned its STRICT score, which sources changed a project's risk assessment, or what a chain has actually shipped for post-quantum accounts. The hosted [StrictScore](https://strictscore.com/developers) server has 16 read-only tools, four reusable prompts and three public guides. This repository contains the Node.js stdio adapter, command line client, desktop extension and Agent Skill.
 
-[Browse tools](skills/strictscore/references/tools.md) · [Install the skill](https://strictscore.com/strictscore-skill.zip) · [Desktop extension](https://strictscore.com/strictscore.mcpb) · [OpenAPI](https://strictscore.com/openapi.json) · [Methodology](https://strictscore.com/methodology)
+[Browse tools](skills/strictscore/references/tools.md) · [Install the skill](https://strictscore.com/strictscore-skill.zip) · [Desktop extension](https://strictscore.com/strictscore.mcpb) · [OpenAPI](https://strictscore.com/openapi.json) · [SVG badges](https://strictscore.com/developers#dev-badge) · [Methodology](https://strictscore.com/methodology)
 
 ## Access
 
@@ -81,6 +85,16 @@ node skills/strictscore/scripts/strictscore.mjs call get_pillar_evidence '{"slug
 node skills/strictscore/scripts/strictscore.mjs call get_price_scenarios '{"slug":"bitcoin"}'
 node skills/strictscore/scripts/strictscore.mjs call get_quantum_readiness '{"slug":"starknet"}'
 ```
+
+## Embeddable SVG badges
+
+Any public StrictScore asset exposes a live, CDN-cached SVG badge without an API key or iframe:
+
+```markdown
+[![Bitcoin STRICT Score](https://strictscore.com/embed/badge/bitcoin.svg)](https://strictscore.com/crypto/bitcoin)
+```
+
+Append `?theme=light` for light backgrounds or `?metric=full` to include the 1–10 risk rating. See [strictscore.com/developers#dev-badge](https://strictscore.com/developers#dev-badge) and [strictscore.com/widgets](https://strictscore.com/widgets).
 
 ## Interpreting a result
 
