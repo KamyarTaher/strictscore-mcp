@@ -106,7 +106,9 @@ Append `?theme=light` for light backgrounds or `?metric=full` to include the 1â€
 
 ## Discovery and verification
 
-Find the [official registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.strictscore%2Fstrictscore/versions/latest), inspect the [Glama connector](https://glama.ai/mcp/connectors/com.strictscore/strictscore) or open [MCP Inspector](https://glama.ai/mcp/inspector) for public discovery. Keep private keys in your trusted client.
+[![StrictScore MCP server](https://glama.ai/mcp/servers/KamyarTaher/strictscore-mcp/badges/score.svg)](https://glama.ai/mcp/servers/KamyarTaher/strictscore-mcp)
+
+Find the [official registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.strictscore%2Fstrictscore/versions/latest), browse the server tools and quality score on the [Glama MCP server listing](https://glama.ai/mcp/servers/KamyarTaher/strictscore-mcp) (or [Glama connector](https://glama.ai/mcp/connectors/com.strictscore/strictscore)), and test public discovery online with [MCP Inspector](https://glama.ai/mcp/inspector). Keep private keys in your trusted client.
 
 Run `node --test test/*.test.mjs` offline. To reproduce the release archives, run `python3 scripts/bundle.py /path/to/new/output`. The [skill index](https://strictscore.com/.well-known/agent-skills/index.json) gives the archive digest. See the [release](https://github.com/KamyarTaher/strictscore-mcp/releases/tag/v1.3.1) for checksums.
 
