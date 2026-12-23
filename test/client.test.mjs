@@ -36,13 +36,16 @@ test('the adapter forwards one message per line and never responds to notificati
 test('a keyless diagnostic only checks discovery', async () => {
   const {io,lines,calls}=fixture();
   assert.equal(await run(['check'],io),0);
-  assert.equal(lines[0].access,'discovery only');
+  assert.deepEqual(lines[0].access,{discovery:true, publicTools:['get_market_health','get_quantum_readiness']});
   assert.deepEqual(lines[0].requirements, {
-    mcpTools:['pro','enterprise'], rest:['enterprise'], setup:'https://strictscore.com/api-keys?tab=mcp',
+    otherMcpTools:['pro','enterprise'], rest:['enterprise'], setup:'https://strictscore.com/api-keys?tab=mcp',
   });
   assert.equal(calls.length,3);
   assert.equal(await run(['call','get_access_info'],io),2);
   assert.equal(calls.length,3);
+  await run(['call','get_market_health'],io);
+  assert.equal(calls.at(-1).params.name,'get_market_health');
+  assert.equal(calls.at(-1).headers.Authorization,undefined);
 });
 
 test('a configured diagnostic tests an authenticated tool and prints no key', async () => {

@@ -7,10 +7,11 @@ import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
 
 const endpoint = 'https://strictscore.com/api/mcp';
-const version = '1.3.1';
+const version = '1.4.0';
 const protocol = '2025-11-25';
 const limit = 64 * 1024;
 const setup = 'https://strictscore.com/api-keys?tab=mcp';
+const publicTools = ['get_market_health', 'get_quantum_readiness'];
 const help = `StrictScore MCP ${version}
   node strictscore.mjs                         Run a local stdio adapter
   node strictscore.mjs list                    List live tool names and schemas
@@ -19,8 +20,8 @@ const help = `StrictScore MCP ${version}
   node strictscore.mjs prompt research_brief '{"asset":"BTC"}'
   node strictscore.mjs check                   Verify discovery and, with a key, the connection
 
-Discovery is public. Research calls require a Pro or Enterprise key. The REST API requires Enterprise.
-Set STRICTSCORE_API_KEY in the client environment. Create an assistant key at ${setup}.
+Discovery, ${publicTools.join(' and ')} need no key. Other tools require a Pro or Enterprise key. The REST API requires Enterprise.
+For paid tools, set STRICTSCORE_API_KEY in the client environment. Create an assistant key at ${setup}.
 Calls are read-only. Keep the key out of arguments, chat, logs and reports.`;
 
 function failure(id, message, code = -32603) {
@@ -29,7 +30,7 @@ function failure(id, message, code = -32603) {
 function httpError(response) {
   switch (response.status) {
     case 401: return `Set STRICTSCORE_API_KEY to a valid Pro or Enterprise key in the client environment. See ${setup}.`;
-    case 403: return 'MCP tool access needs an active Pro or Enterprise account. Check https://strictscore.com/pricing.';
+    case 403: return 'MCP keys require an active Pro or Enterprise account. Check https://strictscore.com/pricing.';
     case 429: {
       const seconds = Number(response.headers.get('retry-after'));
       return 'StrictScore rate limit reached.' + (Number.isSafeInteger(seconds) && seconds > 0 ? ' Retry in ' + seconds + ' seconds.' : ' Retry later.');
@@ -90,7 +91,7 @@ export async function run(argv, { input = process.stdin, output = process.stdout
   let args;
   try { args = JSON.parse(json ?? '{}'); } catch { emit({ error: 'Arguments must be a JSON object.' }); return 2; }
   if (!args || Array.isArray(args) || typeof args !== 'object') { emit({ error: 'Arguments must be a JSON object.' }); return 2; }
-  if (action === 'call' && !key) { emit({ error: `Set STRICTSCORE_API_KEY in the environment. Create a Pro or Enterprise assistant key at ${setup}.` }); return 2; }
+  if (action === 'call' && !key && !publicTools.includes(name)) { emit({ error: `Set STRICTSCORE_API_KEY in the environment. Create a Pro or Enterprise assistant key at ${setup}.` }); return 2; }
   let id = 0;
   const request = (method, params = {}) => relay({ jsonrpc: '2.0', id: ++id, method, params });
   const init = await request('initialize', { protocolVersion: protocol, clientInfo: { name: 'strictscore-cli', version }, capabilities: {} });
@@ -110,8 +111,8 @@ export async function run(argv, { input = process.stdin, output = process.stdout
     }
     emit({
       server: init.result.serverInfo, tools: listing.result.tools.length,
-      access: key ? access : 'discovery only',
-      ...(!key && { requirements: { mcpTools: ['pro', 'enterprise'], rest: ['enterprise'], setup } }),
+      access: key ? access : { discovery: true, publicTools },
+      ...(!key && { requirements: { otherMcpTools: ['pro', 'enterprise'], rest: ['enterprise'], setup } }),
     });
     return 0;
   }

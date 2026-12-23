@@ -1,6 +1,6 @@
-# Tool reference · StrictScore 1.3.1
+# Tool reference · StrictScore 1.4.0
 
-All 16 tools read data. Supply JSON arguments to the named tool or to `node scripts/strictscore.mjs call NAME 'JSON'` from the skill directory. Use `list` for exact online schemas. Tool calls need a Pro assistant key or an Enterprise key.
+All 16 tools read data. Supply JSON arguments to the named tool or to `node scripts/strictscore.mjs call NAME 'JSON'` from the skill directory. Use `list` for exact online schemas. Discovery, `get_market_health` and `get_quantum_readiness` need no key. Other tools require a Pro assistant key or an Enterprise key.
 
 ## `get_access_info`
 

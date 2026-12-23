@@ -3,8 +3,8 @@ name: strictscore
 description: Use StrictScore to research crypto fundamentals, compare assets, verify dated pillar evidence, interpret price scenarios, check post-quantum adoption and inspect market health or score revisions. Read-only research.
 license: MIT
 metadata:
-  compatibility: "Requires a StrictScore MCP connection or Node.js 20+ and internet access. Research tools require a Pro assistant key or an Enterprise key."
-  version: "1.3.1"
+  compatibility: "Requires a StrictScore MCP connection or Node.js 20+ and internet access. Discovery, get_market_health and get_quantum_readiness need no key. Other tools require Pro or Enterprise."
+  version: "1.4.0"
 ---
 
 # StrictScore
@@ -13,6 +13,8 @@ Use the configured StrictScore MCP server. If unavailable, run the bundled clien
 
 ```sh
 node scripts/strictscore.mjs check
+node scripts/strictscore.mjs call get_market_health '{}'
+node scripts/strictscore.mjs call get_quantum_readiness '{"slug":"bitcoin"}'
 node scripts/strictscore.mjs call search_coins '{"query":"STRK","limit":3}'
 node scripts/strictscore.mjs call get_pillar_evidence '{"slug":"starknet"}'
 ```
@@ -21,7 +23,7 @@ Use `list` without a key to read current input schemas. With no working connecti
 
 ## Check access
 
-Public discovery includes guides, prompt templates and the tool catalogue. Research calls need Pro or Enterprise. Use `get_access_info` to verify an existing key's plan, account limits and REST access. With no key, the diagnostic only describes setup. Free and Lite accounts can use the public reports. Research credits cannot unlock MCP.
+Public discovery includes guides, prompt templates and the tool catalogue. Call `get_market_health` and `get_quantum_readiness` without a key. Each IP can send 10 requests per minute and make 100 tool calls per day without a key. All other tools require a Pro assistant key or an Enterprise key. The REST API requires Enterprise. Use `get_access_info` to verify an existing key's plan, account limits and REST access. Without a key, `check` lists the public tools and setup requirements. Free and Lite accounts can use the public reports. Research credits cannot unlock paid tools.
 
 ## Build an answer
 

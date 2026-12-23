@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "strictscore",
   "display_name": "StrictScore",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Inspect dated crypto fundamentals, pillar sources, risk, scenarios, market health and post-quantum adoption.",
   "author": {
     "name": "Clashware Sàrl",
@@ -32,9 +32,10 @@
     "api_key": {
       "type": "string",
       "title": "StrictScore API key",
-      "description": "Create an assistant key at https://strictscore.com/api-keys with Pro or Enterprise.",
+      "description": "Leave blank for discovery, get_market_health and get_quantum_readiness. For other tools, create a Pro or Enterprise key at https://strictscore.com/api-keys.",
       "sensitive": true,
-      "required": true
+      "required": false,
+      "default": ""
     }
   },
   "compatibility": {
