@@ -12,7 +12,7 @@ Ask how Bitcoin earned its STRICT score, which sources changed a project's risk 
 
 | Access | MCP | REST |
 | --- | --- | --- |
-| Public | Discover tools, prompts and guides without a key | Read the specification |
+| No key | `get_market_health` and `get_quantum_readiness`, plus the list of tools, prompts and guides: 10 requests per minute and 100 tool calls per day per IP address | Read the specification |
 | Pro | 30 requests per minute, 300 per day | Unavailable |
 | Enterprise | 120 requests per minute, 10,000 per day | 1,000 requests per minute |
 
@@ -22,7 +22,15 @@ Without a key, `check` lists the eligible plans and the assistant setup URL. Wit
 
 ## Connect
 
-Use Streamable HTTP at `https://strictscore.com/api/mcp` with a bearer key. Keep the key in your client's secret store or inject `STRICTSCORE_API_KEY` into the client environment. Never paste keys into prompts, shell arguments or committed configuration.
+Use Streamable HTTP at `https://strictscore.com/api/mcp`.
+
+To try it without a key in Claude Code, then ask "Is the crypto market healthy today?" or "Which networks have post-quantum accounts?":
+
+```sh
+claude mcp add --transport http strictscore https://strictscore.com/api/mcp
+```
+
+The other 14 tools need a bearer key. Keep the key in your client's secret store or inject `STRICTSCORE_API_KEY` into the client environment. Never paste keys into prompts, shell arguments or committed configuration.
 
 ### Codex
 
