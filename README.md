@@ -58,6 +58,14 @@ Merge the following with your project's `.mcp.json`. Claude Code expands the env
 }
 ```
 
+### Gemini CLI
+
+Install the extension directly from GitHub. `get_market_health` and `get_quantum_readiness` work immediately without an API key, and the `strictscore` Agent Skill is included.
+
+```sh
+gemini extensions install https://github.com/KamyarTaher/strictscore-mcp
+```
+
 ### Desktop and local stdio clients
 
 Download [strictscore.mcpb](https://strictscore.com/strictscore.mcpb) and open it in a compatible desktop client. The key is a sensitive setting. For a client that starts a subprocess, use Node.js 20 or newer. The local adapter has no runtime dependencies. It relays JSON-RPC to the hosted service over HTTPS.

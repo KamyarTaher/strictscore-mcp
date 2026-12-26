@@ -1,0 +1,10 @@
+{
+  "name": "strictscore",
+  "version": "1.4.0",
+  "description": "Read-only crypto fundamental scores, dated evidence, risk ratings, market health and post-quantum readiness across 970+ assets from StrictScore. Market health and quantum readiness need no API key.",
+  "mcpServers": {
+    "strictscore": {
+      "httpUrl": "https://strictscore.com/api/mcp"
+    }
+  }
+}
